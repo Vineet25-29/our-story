@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vineet ❤️ Arpi | Forever Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ffb7c5;
+            --glass: rgba(255, 255, 255, 0.12);
+            --glow-color: rgba(255, 183, 197, 0.5);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Quicksand', sans-serif;
+            color: white;
+            overflow: hidden;
+            transition: background 3s ease-in-out;
+            background: #0f0c29;
+        }
+
+        .watermark {
+            position: absolute; font-family: 'Dancing Script', cursive;
+            color: white; white-space: nowrap; pointer-events: none;
+            z-index: 1; animation: floatUp linear infinite;
+        }
+
+        .floating-icon {
+            position: absolute; bottom: -10vh; pointer-events: none;
+            animation: floatUp 8s linear infinite; z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-125vh) rotate(15deg); opacity: 0; }
+        }
+
+        .container { width: 95%; max-width: 720px; z-index: 10; display: none; max-height: 90vh; }
+        .active { display: block; animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 40px;
+            padding: 30px;
+            box-shadow: 0 0 40px var(--glow-color);
+            position: relative;
+            text-align: center;
+            max-height: 85vh; /* Prevents card from going off screen */
+            overflow-y: auto; /* Adds scroll if content is too long */
+            scrollbar-width: none; /* Hides scrollbar for Firefox */
+        }
+
+        .glass-card::-webkit-scrollbar { display: none; } /* Hides scrollbar for Chrome/Safari */
+
+        h1 { 
+            font-family: 'Dancing Script', cursive; font-size: 2.2rem; 
+            text-decoration: underline; text-underline-offset: 8px;
+            margin-bottom: 20px; color: #fff;
+        }
+
+        .typewriter { 
+            text-align: left; line-height: 1.6; font-size: 1.1rem; 
+            min-height: 120px; color: #fff; padding: 0 10px;
+        }
+
+        /* Responsive Photo Grid */
+        .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .polaroid { 
+            background: white; padding: 8px 8px 20px 8px; 
+            transform: rotate(var(--r)); box-shadow: 0 10px 20px rgba(0,0,0,0.5); 
+        }
+        .polaroid img { width: 100%; height: auto; display: block; border-radius: 3px; }
+
+        .btn-next {
+            background: linear-gradient(45deg, #ffffff, #ffd1dc); 
+            color: #333; border: none; padding: 15px 30px; border-radius: 50px; 
+            font-weight: 800; cursor: pointer; margin-top: 25px; width: 100%; 
+            font-size: 1.1rem; box-shadow: 0 10px 25px rgba(255, 183, 197, 0.4);
+        }
+
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body id="bg">
+
+    <audio id="loveSong" loop>
+        <source src="song.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div id="step1" class="container active">
+        <div class="glass-card">
+            <div style="font-size: 60px;">💍💎</div>
+            <h1><u>Happy Anniversary, Arpi</u></h1>
+            <p style="font-size:1.1rem; line-height:1.5;">Wifey 💖, I’ve built this specifically for you. Turn up the volume and open my heart. ❤️🌸</p>
+            <button class="btn-next" onclick="startJourney()">Open My Heart 💌</button>
+        </div>
+    </div>
+
+    <div id="main-chapter" class="container">
+        <div class="glass-card">
+            <h1 id="chapter-title"><u>Chapter</u></h1>
+            <div id="typewriter" class="typewriter"></div>
+            <div id="photo-area"></div>
+            <button id="nextBtn" class="btn-next" style="display:none;" onclick="moveNext()">Next Chapter ✨➡</button>
+        </div>
+    </div>
+
+    <script>
+        function startJourney() {
+            const audio = document.getElementById('loveSong');
+            audio.play().catch(e => console.log("Audio deferred"));
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('main-chapter').style.display = 'block';
+            runChapter();
+        }
+
+        function createWatermark() {
+            const w = document.createElement('div');
+            w.className = 'watermark';
+            w.innerHTML = "I Love You Arpi";
+            w.style.left = Math.random() * 100 + 'vw';
+            w.style.bottom = "-60px";
+            w.style.fontSize = (Math.random() * 8 + 12) + 'px';
+            w.style.animationDuration = (Math.random() * 7 + 10) + 's';
+            document.body.appendChild(w);
+            setTimeout(() => w.remove(), 16000);
+        }
+
+        function createIcon() {
+            const icons = ['❤️', '🌸', '✨', '🧸'];
+            const i = document.createElement('div');
+            i.className = 'floating-icon';
+            i.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            i.style.left = Math.random() * 100 + 'vw';
+            i.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            i.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            document.body.appendChild(i);
+            setTimeout(() => i.remove(), 10000);
+        }
+
+        setInterval(createWatermark, 400);
+        setInterval(createIcon, 350);
+
+        const colors = ["#0f0c29", "#200122", "#000428", "#1a1a2e", "#240b36"];
+        let current = 0;
+
+        const journey = [
+            { t: "Where We Started 📱✨", m: "It all started on Instagram... Feb 4, 2022 💓. A simple 'Reel wo shiv ji wli muskan entered in temple' that changed my life forever. I never knew a notification could lead to my soulmate 👩‍❤️‍👨. You were a stranger then, but now you are my everything. I am so lucky I found you, Arpi! 🌸✨" },
+            { t: "My Confession ❤️💍", m: "Oct 12, 2022... 📅 The day I finally told you how I felt. My heart was beating like a drum! 🥁 When you said it back, the whole world sparkled. I really love you soo many much baby, more than stars in the sky. 🌌😘. Yar sachhi me dar toh lg rha tha but kehna bhi tha..but finally sb mst ho gya..❤️💍" },
+            { t: "The Unlucky 2024 🌑🌧️", m: "2024 was our hardest year. Life tried to pull us apart 💔. My world feels so dark when we aren't okay 🌑. But our love is a survivor! We came back stronger because my heart never left your side. We are unbreakable. 💪❤️🩹" },
+            { t: "Our Gallery 📸🧸", m: "Look at us, Arpi! 👩‍❤️‍👨 Every smile, every laugh, and every memory is a treasure. You make every moment beautiful just by being in it. You are my favorite view forever. 🧸💖 if u find thi very attractive then thank me by kissing wildly...😜😁❤️", photos: true },
+            { t: "My Home & Safe Place 🏡❤️", m: "Arpi, you are my home. When the world is loud, your voice is my peace 🏡. I miss your laugh, your warmth, and the way you make everything better just by existing. You are my calm in every storm. 🌊✨ And Arpits I really wanna marry u yar..i really want to celebrate my each and every annivarsary with u jaan. really love you soo may much yar..😘💓" },
+            { t: "My Forever Promise 💍🤝", m: "I promise to hold your hand through every high and low 🤝. I'll always be yours, Arpi. I want to spend every single anniversary for the rest of my life with you. Thank you for choosing me to be yours. I will never leave you...Jhagde ladai to hote rehte hai per ye pyar hamesha aisa hi rahega aur badhta rahega.. 💍🏠❤️" }
+        ];
+
+        function runChapter() {
+            const data = journey[current];
+            document.getElementById('chapter-title').innerHTML = `<u>${data.t}</u>`;
+            document.getElementById('typewriter').innerHTML = "";
+            document.getElementById('nextBtn').style.display = "none";
+            document.getElementById('photo-area').innerHTML = "";
+            document.getElementById('bg').style.background = colors[current % colors.length];
+
+            if (data.photos) {
+                document.getElementById('photo-area').innerHTML = `
+                    <div class="photo-grid">
+                        <div class="polaroid" style="--r:-4deg"><img src="photo1.jpeg"></div>
+                        <div class="polaroid" style="--r:5deg"><img src="photo2.jpeg"></div>
+                    </div>
+                `;
+            }
+            typeText(data.m);
+        }
+
+        function typeText(msg) {
+            let i = 0;
+            const box = document.getElementById('typewriter');
+            function type() {
+                if (i < msg.length) {
+                    box.innerHTML += msg.charAt(i); i++;
+                    setTimeout(type, 45);
+                } else { document.getElementById('nextBtn').style.display = "inline-block"; }
+            }
+            type();
+        }
+
+        function moveNext() {
+            current++;
+            if(current < journey.length) runChapter();
+            else showFinalWish();
+        }
+
+        function showFinalWish() {
+            document.getElementById('main-chapter').innerHTML = `
+                <div class="glass-card active">
+                    <div style="font-size: 80px;">🎂🎉💎</div>
+                    <h1 style="font-size:2.5rem; text-decoration: none;"><u>HAPPIEST ANNIVERSARY WIFEYYY!!</u></h1>
+                    <p style="font-size: 1.8rem; font-weight: bold; margin: 20px 0; color: #ffebf0;">Vineet loves you like hell! ❤️🔥</p>
+                    <p style="font-size: 1rem; opacity:0.9;">You are my forever and always, Arpi. 🧸💖✨</p>
+                    <button class="btn-next" onclick="location.reload()">Replay 🔄</button>
+                </div>
+            `;
+            document.getElementById('bg').style.background = "linear-gradient(45deg, #240b36, #c31432)";
+        }
+    </script>
+</body>
+</html>
